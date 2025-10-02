@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Café Amici — Italian Lunch in St. Thomas</title>
+  <meta name="description" content="Café Amici — Italian flavors for lunch in St. Thomas. Open Mon–Sat, 11 AM – 3 PM. Fresh pasta, pizza, and paninis." />
+
+  <!-- LocalBusiness structured data -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Restaurant",
+    "name":"Café Amici",
+    "telephone":"+1-340-000-0000",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"Yacht Haven Grande",
+      "addressLocality":"St. Thomas",
+      "addressRegion":"VI",
+      "postalCode":"00802"
+    },
+    "openingHours":"Mo-Sa 11:00-15:00",
+    "servesCuisine":"Italian",
+    "url":""
+  }
+  </script>
+
+  <style>
+    :root{--accent:#b22222;--bg:#faf7f7;--text:#111;font-family: Inter, system-ui, Arial;line-height:1.5}
+    body{margin:0;background:var(--bg);color:var(--text);padding:20px}
+    .wrap{max-width:960px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{margin:0;font-size:clamp(1.6rem,3vw,2.4rem);color:var(--accent)}
+    .hero{background:white;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin-top:18px}
+    .grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+    @media (max-width:850px){.grid{grid-template-columns:1fr}}
+    .card{background:white;padding:16px;border-radius:10px}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+    footer{margin-top:20px;text-align:center;color:#444}
+    .faq button{display:block;margin:8px 0;padding:10px;border-radius:8px;border:1px solid #ddd;background:#fff;text-align:left}
+    /* Chat widget */
+    #chatWidget{position:fixed;right:18px;bottom:18px;z-index:999}
+    .chat-btn{background:var(--accent);padding:12px;border-radius:999px;border:none;color:#fff;font-size:1.2rem;cursor:pointer}
+    .chat-panel{width:300px;height:420px;background:#fff;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.15);overflow:hidden;display:flex;flex-direction:column}
+    .chat-header{padding:12px;background:#f7eaea;font-weight:600}
+    .chat-body{padding:12px;flex:1;overflow:auto}
+    .msg{margin:8px 0;padding:8px;border-radius:8px;max-width:85%}
+    .bot{background:#f7eaea;color:#111;align-self:flex-start}
+    .user{background:#eee;color:#111;align-self:flex-end}
+    .chat-input{display:flex;padding:8px;border-top:1px solid #eee}
+    .chat-input input{flex:1;padding:8px;border-radius:8px;border:1px solid #ddd;margin-right:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Café Amici</h1>
+        <div style="color:#444;font-size:.95rem">Yacht Haven Grande · St. Thomas · +1 (340) 000-0000</div>
+      </div>
+      <a class="btn" href="/menu.pdf" target="_blank">View Menu</a>
+    </header>
+
+    <section class="hero">
+      <div class="grid">
+        <div>
+          <h2>Italian Lunch in Paradise</h2>
+          <p><strong>Hours:</strong> Mon–Sat, 11 AM – 3 PM (Closed Sunday)</p>
+          <p>At Café Amici, we bring authentic Italian flavors to the heart of St. Thomas. Stop by for fresh pasta, pizza, and paninis — all made for a perfect island lunch.</p>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Our Favorites</h3>
+            <ul>
+              <li>Wood-fired pizzas with fresh toppings</li>
+              <li>Homemade pasta and daily specials</li>
+              <li>Paninis, salads, and refreshing drinks</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Contact Us</h3>
+            <form action="https://formspree.io/f/demo" method="POST">
+              <label>Name</label><br />
+              <input name="name" required style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"/><br /><br />
+              <label>Email</label><br />
+              <input name="email" required style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"/><br /><br />
+              <label>Message</label><br />
+              <textarea name="message" rows="3" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"></textarea><br /><br />
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card">
+            <h3>Find Us</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3791.582!2d-64.93!3d18.34!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1sen!2svi!4v0000000000"
+             width="100%" height="200" style="border:0;border-radius:8px" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <small>© <span id="year"></span> Café Amici — All rights reserved.</small>
+    </footer>
+  </div>
+
+  <!-- Chat widget -->
+  <div id="chatWidget">
+    <button class="chat-btn" id="openChat">💬</button>
+    <div id="panel" style="display:none" class="chat-panel">
+      <div class="chat-header">Café Amici Assistant</div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg bot">Hi! Ask me about our hours, menu, directions, or services.</div>
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Type here..." />
+        <button id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      hours: "We’re open Monday–Saturday, 11 AM – 3 PM. Closed Sundays.",
+      menu: "We serve pasta, pizza, paninis, and salads. View our full menu here: /menu.pdf",
+      directions: "We’re located at Yacht Haven Grande, St. Thomas. Easy parking available.",
+      services: "We offer dine-in for lunch and takeout orders."
+    };
+
+    function addMsg(text, cls='bot'){
+      const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;
+      chatBody.appendChild(d);chatBody.scrollTop=chatBody.scrollHeight;
+    }
+
+    const openChat=document.getElementById('openChat');
+    const panel=document.getElementById('panel');
+    const chatBody=document.getElementById('chatBody');
+    const chatInput=document.getElementById('chatInput');
+    const sendBtn=document.getElementById('sendBtn');
+
+    openChat.onclick=()=> panel.style.display = panel.style.display==='none'?'flex':'none';
+    sendBtn.onclick=()=> {
+      const text=chatInput.value.trim();
+      if(!text)return;
+      addMsg(text,'user');
+      const q=text.toLowerCase();
+      if(q.includes('hour')) addMsg(DATA.hours);
+      else if(q.includes('menu')) addMsg(DATA.menu);
+      else if(q.includes('direction')||q.includes('where')) addMsg(DATA.directions);
+      else if(q.includes('service')) addMsg(DATA.services);
+      else addMsg("Sorry, I can answer about hours, menu, directions, or services.");
+      chatInput.value='';
+    }
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
